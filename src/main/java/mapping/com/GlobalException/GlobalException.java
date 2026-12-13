@@ -11,8 +11,11 @@ public class GlobalException {
 	
 	
 	@ExceptionHandler(EmployeeCustomException.class)
-	public ResponseEntity getEmployeeCustomException(EmployeeCustomException employeeCustomException) {
-		return new ResponseEntity(employeeCustomException.getMessage(),employeeCustomException.getHttpStatus());
+	public ResponseEntity<String> getEmployeeCustomException(EmployeeCustomException employeeCustomException) {
+		return new ResponseEntity<String>(employeeCustomException.getMessage(),employeeCustomException.getHttpStatus());
 	}
+	
+	
+	
 
 }
